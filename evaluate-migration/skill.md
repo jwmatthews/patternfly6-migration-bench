@@ -99,12 +99,30 @@ Write `results/<date>-<branch>/scorecard.json`:
 
 Write `results/<date>-<branch>/report.md` with:
 
-1. **Summary table** — overall scores
-2. **Where tool beats pf-codemods** — unique value (vsCodemods == "better")
-3. **Where tool matches pf-codemods** — parity achieved
-4. **Where tool falls short** — priority improvements (vsCodemods == "worse")
-5. **Unchanged files** — test cases the tool didn't touch
-6. **Wrong fixes** — test cases scored 0
+1. **Summary table** — overall scores, plus two additional rows:
+   - "Codemods-fixable parity": count of codemods-fixable cases (fixedWithCodemods==true) where tool scores >= 3, shown as `X/66 (Y%)`
+   - "Unique value (beyond codemods)": count of non-codemods-fixable cases where tool scores >= 2, shown as `X/19`
+
+2. **Trend vs Previous Run** — if a previous scorecard exists (handled in Step 7, rendered here)
+
+3. **Head-to-Head: Codemods-Fixable (66 cases)** — a single table of all 66 codemods-fixable test cases with columns:
+   `TC | Component | Tool Score | vs Codemods | Status | Notes`
+   - Status column values:
+     - `MISS` — tool left the file unchanged (score 0 for a codemods-fixable case)
+     - `LOSE` — tool changed the file but pf-codemods output is better (vsCodemods == "worse")
+     - `WIN` — tool output is better than pf-codemods (vsCodemods == "better")
+     - `MATCH` — tool and pf-codemods produce equivalent results (vsCodemods == "equal")
+   - Sort order: MISS first, then LOSE, then WIN, then MATCH (action items at the top)
+
+4. **Head-to-Head: Beyond Codemods (19 cases)** — a single table of all 19 non-codemods-fixable test cases with columns:
+   `TC | Component | Tool Score | Status | Notes`
+   - Status column values:
+     - `MISS` — tool scored 0 or left the file unchanged when changes were needed
+     - `PARTIAL` — tool scored 1
+     - `FIXED` — tool scored 2 or 3
+   - Sort order: MISS first, then PARTIAL, then FIXED
+
+5. **Action Items** — top 3 priority fixes based on MISS and LOSE cases
 
 ### Step 7: Trend comparison
 
