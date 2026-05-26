@@ -1,0 +1,127 @@
+$ npx @patternfly/pf-codemods@latest ./ --v6 --fix
+Need to install the following packages:
+@patternfly/pf-codemods@2.6.3
+Ok to proceed? (y) y
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+=============
+
+WARNING: You are currently running a version of TypeScript which is not officially supported by @typescript-eslint/typescript-estree.
+
+You may find that it works just fine, or you may not.
+
+SUPPORTED TYPESCRIPT VERSIONS: >=4.7.4 <5.6.0
+
+YOUR TYPESCRIPT VERSION: 5.9.3
+
+Please only submit bug reports when using the officially supported version.
+
+=============
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/dist/assets/index-D_fxQf3s.js
+  46:111628  error  --pf-v5-c-chip__text--MaxWidth is an old CSS token. About half of our tokens have been replaced with newer ones. To find a suitable replacement token, check our new documentation https://staging-v6.patternfly.org/tokens/all-patternfly-tokens       @patternfly/pf-codemods/tokens-update
+  50:68029   error  --pf-v5-c-slider__step--Left is an old CSS token. About half of our tokens have been replaced with newer ones. To find a suitable replacement token, check our new documentation https://staging-v6.patternfly.org/tokens/all-patternfly-tokens         @patternfly/pf-codemods/tokens-update
+  70:88535   error  --pf-v5-c-table__sticky-cell--Left is an old CSS token. About half of our tokens have been replaced with newer ones. To find a suitable replacement token, check our new documentation https://staging-v6.patternfly.org/tokens/all-patternfly-tokens   @patternfly/pf-codemods/tokens-update
+  70:88582   error  --pf-v5-c-table__sticky-cell--Right is an old CSS token. About half of our tokens have been replaced with newer ones. To find a suitable replacement token, check our new documentation https://staging-v6.patternfly.org/tokens/all-patternfly-tokens  @patternfly/pf-codemods/tokens-update
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC001-accordion-content-isHidden.tsx
+  8:7  warning  The markup for AccordionItem has been updated, and it now renders a `div` element as a wrapper  @patternfly/pf-codemods/accordionItem-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC002-accordion-item-markup.tsx
+  6:5  warning  The markup for AccordionItem has been updated, and it now renders a `div` element as a wrapper  @patternfly/pf-codemods/accordionItem-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC003-accordion-toggle-isExpanded.tsx
+  8:7  warning  The markup for AccordionItem has been updated, and it now renders a `div` element as a wrapper  @patternfly/pf-codemods/accordionItem-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC010-card-selectable-actions.tsx
+  5:3  error  The markup for clickable-only cards has been updated  @patternfly/pf-codemods/card-updated-clickable-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC017-deprecated-components.tsx
+  2:10  error  Dropdown is no longer exported by PatternFly. We recommend using either our current composable Dropdown or our Dropdown template implementation. This rule will not fix any code        @patternfly/pf-codemods/remove-deprecated-components
+  2:20  error  DropdownItem is no longer exported by PatternFly. We recommend using either our current composable Dropdown or our Dropdown template implementation. This rule will not fix any code    @patternfly/pf-codemods/remove-deprecated-components
+  2:34  error  DropdownToggle is no longer exported by PatternFly. We recommend using either our current composable Dropdown or our Dropdown template implementation. This rule will not fix any code  @patternfly/pf-codemods/remove-deprecated-components
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC019-drawer-hasNoPadding.tsx
+  8:9  warning  DrawerPanelBody is no longer rendered internally to DrawerHead. We recommend using these components independent of one another and to not pass DrawerPanelBody to DrawerHead  @patternfly/pf-codemods/drawerHead-warn-updated-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC022-drawer-head-panelbody.tsx
+  8:9  warning  DrawerPanelBody is no longer rendered internally to DrawerHead. We recommend using these components independent of one another and to not pass DrawerPanelBody to DrawerHead  @patternfly/pf-codemods/drawerHead-warn-updated-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC026-emptystate-exports.tsx
+  2:38  error  EmptyStateIcon is no longer exported by PatternFly. This rule will not fix any imports, as our cleanup rule handles removal of unused imports    @patternfly/pf-codemods/emptyState-nonExported-components
+  2:38  error  EmptyStateHeader is no longer exported by PatternFly. This rule will not fix any imports, as our cleanup rule handles removal of unused imports  @patternfly/pf-codemods/emptyState-nonExported-components
+  2:54  error  EmptyStateIcon is no longer exported by PatternFly. This rule will not fix any imports, as our cleanup rule handles removal of unused imports    @patternfly/pf-codemods/emptyState-nonExported-components
+  2:54  error  EmptyStateHeader is no longer exported by PatternFly. This rule will not fix any imports, as our cleanup rule handles removal of unused imports  @patternfly/pf-codemods/emptyState-nonExported-components
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC027-emptystate-header.tsx
+  2:38  error  EmptyStateIcon is no longer exported by PatternFly. This rule will not fix any imports, as our cleanup rule handles removal of unused imports  @patternfly/pf-codemods/emptyState-nonExported-components
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC031-helpertextitem-hasIcon.tsx
+  6:5  warning  The `screenReaderText` prop on HelperTextItem has been updated, and will now render only when the `variant` prop has a value other than "default". Previously the prop was rendered only when the `isDynamic` prop was true  @patternfly/pf-codemods/helperTextItem-warn-screenReaderText-update
+  9:5  warning  The `screenReaderText` prop on HelperTextItem has been updated, and will now render only when the `variant` prop has a value other than "default". Previously the prop was rendered only when the `isDynamic` prop was true  @patternfly/pf-codemods/helperTextItem-warn-screenReaderText-update
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC032-helpertextitem-screenreader.tsx
+  6:5  warning  The `screenReaderText` prop on HelperTextItem has been updated, and will now render only when the `variant` prop has a value other than "default". Previously the prop was rendered only when the `isDynamic` prop was true  @patternfly/pf-codemods/helperTextItem-warn-screenReaderText-update
+  9:5  warning  The `screenReaderText` prop on HelperTextItem has been updated, and will now render only when the `variant` prop has a value other than "default". Previously the prop was rendered only when the `isDynamic` prop was true  @patternfly/pf-codemods/helperTextItem-warn-screenReaderText-update
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC034-jumplinksitem-href.tsx
+  2:1  warning  The markup for JumpLinksItem has changed, as it now uses our Button component internally. Additionally, the `onClick` prop type has been updated to just `React.MouseEvent` (previously `React.MouseEvent<HTMLAnchorElement>`)  @patternfly/pf-codemods/jumpLinksItem-warn-markup-change
+  6:5  error    The `href` prop on JumpLinksItem is now required                                                                                                                                                                                @patternfly/pf-codemods/jumpLinksItem-href-required
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC035-jumplinksitem-markup.tsx
+  2:1  warning  The markup for JumpLinksItem has changed, as it now uses our Button component internally. Additionally, the `onClick` prop type has been updated to just `React.MouseEvent` (previously `React.MouseEvent<HTMLAnchorElement>`)  @patternfly/pf-codemods/jumpLinksItem-warn-markup-change
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC036-kebabtoggle-removed.tsx
+  2:10  error  Dropdown is no longer exported by PatternFly. We recommend using either our current composable Dropdown or our Dropdown template implementation. This rule will not fix any code                                       @patternfly/pf-codemods/remove-deprecated-components
+  2:20  error  KebabToggle is no longer exported by PatternFly. We recommend using our MenuToggle component. You can explicitly run the kebabToggle-replace-with-menuToggle rule for an auto fixer.. This rule will not fix any code  @patternfly/pf-codemods/remove-deprecated-components
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC041-login-main-header.tsx
+  2:1  warning  The markup for LoginMainHeader has been updated, now using a div wrapper instead of a header element wrapper  @patternfly/pf-codemods/loginMainHeader-warn-updated-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC045-menuitemaction-markup.tsx
+  2:1  warning  The markup for MenuItemAction has been updated. It now uses our Button component internally, has a wrapper around the action button, and no longer renders an icon wrapper inside the action button  @patternfly/pf-codemods/menuItemAction-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC046-menutoggle-icon.tsx
+  2:1  warning  We now recommend passing any icon to the `icon` prop instead of passing it as children, such as for plain, icon only toggles. Passing an icon as children will result in incorrect styling  @patternfly/pf-codemods/menuToggle-warn-iconOnly-toggle
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC055-notificationbadge-markup.tsx
+  2:1  warning  The markup for NotificationBadge has changed, as it now uses stateful button internally  @patternfly/pf-codemods/notificationBadge-warn-markup-change
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC056-notificationdrawer-header.tsx
+  6:5  warning  NotificationDrawerHeader no longer uses our Text component internally, and instead renders a native `h1` element  @patternfly/pf-codemods/notificationDrawerHeader-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC060-page-tertiarynav.tsx
+  14:3  warning  The markup for Page has changed. When either the `horizontalSubnav` or `breadcrumb` props are passed, a PageBody component will always wrap the contents  @patternfly/pf-codemods/page-warn-updated-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC061-page-body-wrapper.tsx
+  5:3  warning  The markup for Page has changed. When either the `horizontalSubnav` or `breadcrumb` props are passed, a PageBody component will always wrap the contents  @patternfly/pf-codemods/page-warn-updated-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC069-pagination-markup.tsx
+  2:10  warning  The markup for Pagination has changed. There is now a wrapper element rendered around the PaginationOptionsMenu toggle  @patternfly/pf-codemods/pagination-warn-markup-changed
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC070-popper-appendto.tsx
+  2:10  error  Select is no longer exported by PatternFly. We recommend using either our current composable Select or our Select template implementation. This rule will not fix any code        @patternfly/pf-codemods/remove-deprecated-components
+  2:18  error  SelectOption is no longer exported by PatternFly. We recommend using either our current composable Select or our Select template implementation. This rule will not fix any code  @patternfly/pf-codemods/remove-deprecated-components
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC072-slider-css-variable.tsx
+  7:5  warning  The `--pf-v6-c-slider__step--Left` CSS variable applied as an inline style to SliderStep has been updated to the `--pf-v6-c-slider__step--InsetInlineStart` CSS variable  @patternfly/pf-codemods/sliderStep-warn-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC074-tabs-issecondary.tsx
+  2:1  warning  The markup for the Tabs scroll buttons has been updated. They are now rendered with a div wrapper, use our Button component, and no longer have adjusted styling when the `isSubtab` prop is true  @patternfly/pf-codemods/tabs-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC075-tabs-light300.tsx
+  2:1  warning  The markup for the Tabs scroll buttons has been updated. They are now rendered with a div wrapper, use our Button component, and no longer have adjusted styling when the `isSubtab` prop is true  @patternfly/pf-codemods/tabs-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC076-tabs-scroll-markup.tsx
+  2:1  warning  The markup for the Tabs scroll buttons has been updated. They are now rendered with a div wrapper, use our Button component, and no longer have adjusted styling when the `isSubtab` prop is true  @patternfly/pf-codemods/tabs-update-markup
+
+/Users/jmatthews/synced/semver_example_runs/2026_05_26_updates_rebased/patternfly-tools/patternfly6-migration-bench/src/test-cases/TC078-th-css-variables.tsx
+   9:9  warning  The `--pf-v6-c-table__sticky-cell--Left` and `--pf-v6-c-table__sticky-cell--Right` CSS variables applied as inline styles have been updated to `--pf-v6-c-table__sticky-cell--InsetInlineStart` and `--pf-v6-c-table__sticky-cell--InsetInlineEnd`, respectively  @patternfly/pf-codemods/Th-Td-warn-update-markup
+  15:9  warning  The `--pf-v6-c-table__sticky-cell--Left` and `--pf-v6-c-table__sticky-cell--Right` CSS variables applied as inline styles have been updated to `--pf-v6-c-table__sticky-cell--InsetInlineStart` and `--pf-v6-c-table__sticky-cell--InsetInlineEnd`, respectively  @patternfly/pf-codemods/Th-Td-warn-update-markup
+
+✖ 43 problems (18 errors, 25 warnings)
