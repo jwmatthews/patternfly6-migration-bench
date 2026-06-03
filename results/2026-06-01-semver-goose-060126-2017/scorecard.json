@@ -1,0 +1,784 @@
+{
+  "runDate": "2026-06-01",
+  "toolBranch": "semver/goose/060126-2017",
+  "baselineBranch": "pf-codemods-baseline",
+  "summary": {
+    "total": 85,
+    "correct": 71,
+    "partial": 11,
+    "wrong": 3,
+    "unchanged": 17,
+    "betterThanCodemods": 20,
+    "equalToCodemods": 40,
+    "worseThanCodemods": 6,
+    "codemodsFixableTotal": 66,
+    "codemodsFixableMatched": 56
+  },
+  "testCases": [
+    {
+      "id": "TC001",
+      "component": "Accordion content",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed isHidden from AccordionContent and moved isExpanded to AccordionItem."
+    },
+    {
+      "id": "TC002",
+      "component": "Accordion item markup",
+      "fixedWithCodemods": false,
+      "correctness": 1,
+      "vsCodemods": "n/a",
+      "issues": ["Removed isExpanded from AccordionToggle but did not move it to AccordionItem"],
+      "notes": "Tool removed isExpanded from AccordionToggle but failed to relocate it to AccordionItem. Partial credit."
+    },
+    {
+      "id": "TC003",
+      "component": "Accordion toggle isExpanded",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly moved isExpanded from AccordionToggle to AccordionItem."
+    },
+    {
+      "id": "TC004",
+      "component": "Data codemods cleanup",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "equal",
+      "issues": ["Only removed data-codemods from Button, not span"],
+      "notes": "Tool partially cleaned up data-codemods attributes. Meta-test — score 2 per rubric."
+    },
+    {
+      "id": "TC005",
+      "component": "Avatar border",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced border='dark' with isBordered."
+    },
+    {
+      "id": "TC006",
+      "component": "Banner variant",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced variant prop with color prop including gold->yellow mapping."
+    },
+    {
+      "id": "TC007",
+      "component": "Button icon",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly moved icon elements from Button children to the icon prop."
+    },
+    {
+      "id": "TC008",
+      "component": "Button isActive",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed isActive to isClicked."
+    },
+    {
+      "id": "TC009",
+      "component": "Card raised props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool replaced deprecated raised props with isSelectable, preserving card selectability. Codemods just stripped props."
+    },
+    {
+      "id": "TC010",
+      "component": "Card selectable actions",
+      "fixedWithCodemods": true,
+      "correctness": 0,
+      "vsCodemods": "worse",
+      "issues": ["File unchanged — no migration applied"],
+      "notes": "Tool made no changes. Codemods removed deprecated selectableActionId and name sub-props."
+    },
+    {
+      "id": "TC011",
+      "component": "Checkbox label position",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced isLabelBeforeButton with labelPosition='start'."
+    },
+    {
+      "id": "TC012",
+      "component": "Chip deprecated",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "worse",
+      "issues": ["Missing variant='outline' for Chip visual parity"],
+      "notes": "Tool replaced Chip/ChipGroup with Label/LabelGroup but omitted variant='outline' that codemods adds."
+    },
+    {
+      "id": "TC013",
+      "component": "Chip to Label",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "worse",
+      "issues": ["Missing variant='outline'", "Kept onClick instead of converting to onClose"],
+      "notes": "Tool replaced Chip/ChipGroup with Label/LabelGroup but missed variant='outline' and onClick-to-onClose conversion."
+    },
+    {
+      "id": "TC014",
+      "component": "Label color props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced color='cyan' with 'teal' and color='gold' with 'yellow'."
+    },
+    {
+      "id": "TC015",
+      "component": "ContentHeader rename",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool correctly renamed ContentHeader to PageHeader. Cleaner than codemods (no data-codemods attribute)."
+    },
+    {
+      "id": "TC016",
+      "component": "DataListAction",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "worse",
+      "issues": ["Removed DataListItemCells wrapper unnecessarily"],
+      "notes": "Tool correctly removed isPlainButtonAction but made unnecessary structural changes beyond migration requirement."
+    },
+    {
+      "id": "TC017",
+      "component": "Deprecated components",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "Tool migrated deprecated Dropdown to modern PF6 API with MenuToggle and DropdownList. Codemods cannot do this."
+    },
+    {
+      "id": "TC018",
+      "component": "DragDrop deprecated",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool migrated to modern DragDropSort from @patternfly/react-drag-drop. Codemods only moves to deprecated import."
+    },
+    {
+      "id": "TC019",
+      "component": "DrawerHead hasNoPadding",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed hasNoPadding from DrawerHead."
+    },
+    {
+      "id": "TC020",
+      "component": "Drawer colorVariant",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced colorVariant='light-200' with 'secondary' on all drawer components."
+    },
+    {
+      "id": "TC021",
+      "component": "Drawer content color",
+      "fixedWithCodemods": true,
+      "correctness": 1,
+      "vsCodemods": "worse",
+      "issues": ["Used 'default' instead of 'primary'"],
+      "notes": "Tool changed colorVariant='no-background' to 'default'. Expected 'primary' or removal of the prop."
+    },
+    {
+      "id": "TC022",
+      "component": "Drawer head panel body",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC023",
+      "component": "DualListSelector deprecated",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool migrated to new composable DualListSelector API with Pane/List/ListItem. Codemods only moves to deprecated."
+    },
+    {
+      "id": "TC024",
+      "component": "DualListSelector next",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool migrated to new composable DualListSelector API. Codemods only moves to deprecated."
+    },
+    {
+      "id": "TC025",
+      "component": "Duplicate imports",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Design limitation — TypeScript prevents actual duplicate imports. Both tool and codemods correctly left unchanged."
+    },
+    {
+      "id": "TC026",
+      "component": "EmptyState exports",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed EmptyStateIcon/EmptyStateHeader imports and moved functionality to EmptyState props."
+    },
+    {
+      "id": "TC027",
+      "component": "EmptyState header",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool used plain string titleText (correct). Codemods wraps in <Title> which creates nested heading — less idiomatic."
+    },
+    {
+      "id": "TC028",
+      "component": "ErrorState props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed errorTitle to titleText and errorDescription to bodyText."
+    },
+    {
+      "id": "TC029",
+      "component": "FormField typo",
+      "fixedWithCodemods": true,
+      "correctness": 0,
+      "vsCodemods": "worse",
+      "issues": ["File unchanged — typo rename not applied"],
+      "notes": "Tool made no changes. Test file doesn't directly use the typo interface, limiting testability."
+    },
+    {
+      "id": "TC030",
+      "component": "FormGroup labelIcon",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed labelIcon to labelHelp."
+    },
+    {
+      "id": "TC031",
+      "component": "HelperTextItem hasIcon",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed both hasIcon and isDynamic props."
+    },
+    {
+      "id": "TC032",
+      "component": "HelperTextItem screenreader",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC033",
+      "component": "InvalidObject props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool renamed to MissingPage with titleText/bodyText. Cleaner than codemods (no data-codemods attribute)."
+    },
+    {
+      "id": "TC034",
+      "component": "JumpLinksItem href",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "Tool correctly added required href prop to JumpLinksItem. Codemods does not fix this."
+    },
+    {
+      "id": "TC035",
+      "component": "JumpLinksItem markup",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC036",
+      "component": "KebabToggle removed",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "better",
+      "issues": ["Added DropdownItem content not present in original", "Kept isPlain on new Dropdown"],
+      "notes": "Tool replaced KebabToggle with MenuToggle variant='plain' + EllipsisVIcon (correct core migration). Slightly non-idiomatic extras. Better than baseline which left deprecated."
+    },
+    {
+      "id": "TC037",
+      "component": "Label overflow",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced isOverflowLabel with variant='overflow'."
+    },
+    {
+      "id": "TC038",
+      "component": "LogSnippet variant",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed leftBorderVariant to variant using AlertVariant enum."
+    },
+    {
+      "id": "TC039",
+      "component": "LogViewer stylesheet",
+      "fixedWithCodemods": false,
+      "correctness": 0,
+      "vsCodemods": "n/a",
+      "issues": ["CSS import path not updated"],
+      "notes": "File is a placeholder without actual LogViewer CSS import. Test design limitation."
+    },
+    {
+      "id": "TC040",
+      "component": "Login footer links",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "equal",
+      "issues": ["Uses raw <a> tag instead of Button component"],
+      "notes": "Tool restructured to pass children correctly but used anchor instead of PF6 Button. Functional but less idiomatic."
+    },
+    {
+      "id": "TC041",
+      "component": "Login main header",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC042",
+      "component": "Masthead brand logo",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool added MastheadLogo, MastheadBrand wrapper, and MastheadMain. Cleaner than codemods (no data-codemods)."
+    },
+    {
+      "id": "TC043",
+      "component": "Masthead background color",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed backgroundColor from Masthead."
+    },
+    {
+      "id": "TC044",
+      "component": "Masthead structure",
+      "fixedWithCodemods": true,
+      "correctness": 2,
+      "vsCodemods": "equal",
+      "issues": ["MastheadToggle not wrapped inside MastheadMain"],
+      "notes": "Tool added MastheadLogo and moved icon to prop but didn't nest MastheadToggle inside MastheadMain as expected."
+    },
+    {
+      "id": "TC045",
+      "component": "MenuItemAction markup",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC046",
+      "component": "MenuToggle icon",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool moved CogIcon from children to icon prop. Codemods left unchanged."
+    },
+    {
+      "id": "TC047",
+      "component": "Missing page",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool renamed InvalidObject to MissingPage with updated props. Cleaner than codemods (no data-codemods)."
+    },
+    {
+      "id": "TC048",
+      "component": "Modal deprecated",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool migrated to new composable Modal API with ModalHeader/ModalBody/ModalFooter. Codemods only moved to deprecated."
+    },
+    {
+      "id": "TC049",
+      "component": "Modal next",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool migrated to composable API with ModalHeader and ModalBody. Codemods only moved to deprecated."
+    },
+    {
+      "id": "TC050",
+      "component": "MultiContentCard props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed leftBorderVariant and withHeaderBorder."
+    },
+    {
+      "id": "TC051",
+      "component": "Nav tertiary",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced variant='tertiary' with 'horizontal-subnav'."
+    },
+    {
+      "id": "TC052",
+      "component": "Nav theme",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed theme='dark' from Nav."
+    },
+    {
+      "id": "TC053",
+      "component": "NavItem wrapper",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool removed hasNavLinkWrapper AND moved icon to icon prop. Codemods only removed hasNavLinkWrapper."
+    },
+    {
+      "id": "TC054",
+      "component": "NotAuthorized props",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool renamed to UnauthorizedAccess with prop updates. Cleaner than codemods (no data-codemods)."
+    },
+    {
+      "id": "TC055",
+      "component": "NotificationBadge markup",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC056",
+      "component": "NotificationDrawerHeader",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC057",
+      "component": "Page header to masthead",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed header prop to masthead on Page."
+    },
+    {
+      "id": "TC058",
+      "component": "Page tertiary nav grouped",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed isTertiaryNavGrouped to isHorizontalSubnavGrouped."
+    },
+    {
+      "id": "TC059",
+      "component": "Page tertiary nav width",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed isTertiaryNavWidthLimited to isHorizontalSubnavWidthLimited."
+    },
+    {
+      "id": "TC060",
+      "component": "Page tertiary nav",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed tertiaryNav to horizontalSubnav and updated Nav variant."
+    },
+    {
+      "id": "TC061",
+      "component": "Page body wrapper",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes strictly needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC062",
+      "component": "Page section body wrapper",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool correctly mapped variant='light' to 'default'. Codemods removed variant entirely, losing semantic information."
+    },
+    {
+      "id": "TC063",
+      "component": "PageHeaderToolsItem",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Design limitation — uses placeholder div. Both tool and codemods left unchanged."
+    },
+    {
+      "id": "TC064",
+      "component": "PageNavigation removed",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed PageNavigation wrapper, placing Nav directly as child of Page."
+    },
+    {
+      "id": "TC065",
+      "component": "PageSection nav type",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool changed type='nav' to type='subnav'. Both valid per expected outcome."
+    },
+    {
+      "id": "TC066",
+      "component": "PageSection variant",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool correctly mapped variant='light' to 'default', 'dark'/'darker' to 'secondary'. Codemods removed variant entirely."
+    },
+    {
+      "id": "TC067",
+      "component": "PageSection variant type",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "Tool updated variant='light' to 'default'. Valid migration per expected outcome."
+    },
+    {
+      "id": "TC068",
+      "component": "PageSidebar theme",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed theme='dark' from PageSidebar."
+    },
+    {
+      "id": "TC069",
+      "component": "Pagination markup",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC070",
+      "component": "Popper appendTo",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "Tool proactively migrated deprecated Select to new PF6 Select API with MenuToggle. Valid and beneficial."
+    },
+    {
+      "id": "TC071",
+      "component": "Simple file upload",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "Design limitation — test uses MultipleFileUpload placeholder. Correctly left unchanged."
+    },
+    {
+      "id": "TC072",
+      "component": "Slider CSS variable",
+      "fixedWithCodemods": false,
+      "correctness": 1,
+      "vsCodemods": "n/a",
+      "issues": ["Updated v5->v6 prefix but did not rename --Left to --InsetInlineStart"],
+      "notes": "Tool updated CSS selector and variable prefix from v5 to v6 but missed the core semantic rename."
+    },
+    {
+      "id": "TC073",
+      "component": "Switch labelOff",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed labelOff from Switch."
+    },
+    {
+      "id": "TC074",
+      "component": "Tabs isSecondary",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed isSecondary to isSubtab."
+    },
+    {
+      "id": "TC075",
+      "component": "Tabs light300",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced variant='light300' with 'secondary'."
+    },
+    {
+      "id": "TC076",
+      "component": "Tabs scroll markup",
+      "fixedWithCodemods": false,
+      "correctness": 3,
+      "vsCodemods": "n/a",
+      "issues": [],
+      "notes": "No changes needed. Tool correctly left unchanged."
+    },
+    {
+      "id": "TC077",
+      "component": "Text to Content",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced Text/TextContent/TextList/TextListItem with Content component."
+    },
+    {
+      "id": "TC078",
+      "component": "Th CSS variables",
+      "fixedWithCodemods": false,
+      "correctness": 1,
+      "vsCodemods": "n/a",
+      "issues": ["Updated v5->v6 prefix but did not rename --Left/--Right to --InsetInlineStart/--InsetInlineEnd"],
+      "notes": "Tool updated CSS prefixes but missed the core --Left to --InsetInlineStart and --Right to --InsetInlineEnd renames."
+    },
+    {
+      "id": "TC079",
+      "component": "Tile deprecated",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool replaced Tile with Card/CardBody/CardTitle (modern replacement). Codemods only moved to deprecated."
+    },
+    {
+      "id": "TC080",
+      "component": "Tokens prefix",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool mapped tokens to correct PF6 names (spacer_300, text_color_regular). Better than codemods' t_temp_dev_tbd placeholder."
+    },
+    {
+      "id": "TC081",
+      "component": "Tokens CSS",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "better",
+      "issues": [],
+      "notes": "Tool updated CSS tokens from --pf-v5-* to --pf-t--* format. Codemods does not fix CSS files."
+    },
+    {
+      "id": "TC082",
+      "component": "Toolbar props removed",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly removed usePageInsets from Toolbar."
+    },
+    {
+      "id": "TC083",
+      "component": "Toolbar chip to label",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly renamed chip-based props to label-based (chips->labels, deleteChip->deleteLabel, etc.)."
+    },
+    {
+      "id": "TC084",
+      "component": "Toolbar interface rename",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "No actual ToolbarChipGroup/ToolbarChip references to rename. Both tool and codemods left unchanged."
+    },
+    {
+      "id": "TC085",
+      "component": "Toolbar spacer removed",
+      "fixedWithCodemods": true,
+      "correctness": 3,
+      "vsCodemods": "equal",
+      "issues": [],
+      "notes": "Tool correctly replaced spacer with gap prop — the PF6 replacement."
+    }
+  ]
+}
